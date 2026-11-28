@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build as B  # noqa: E402
 
 B.COVER_SUB = "Research Ideas by Emergency Medicine Subspecialty"
-B.COVER_TAGLINE = "24 ideas • Where the gaps are • Who each idea suits"
+B.COVER_TAGLINE = "24 ideas • Where the gaps are"
 B.COVER_FOR = "President, Emergency Medicine Club"
 B.COVER_DOC = "Research ideas for discussion and selection"
 B.COVER_FOOT = "Prepared for the Emergency Medicine Club, Majmaah University. For internal discussion."
@@ -230,8 +230,7 @@ def card(n, idea):
     lab = lambda s: '<font name="Head-Bold" color="#14284B">%s</font> ' % s  # noqa: E731
     rows = [
         [B.P_('<font color="#1A8A87">%d.</font> %s' % (n, idea["title"]), ST["ctitle"])],
-        [B.P_("Suits: <b>%s</b> &nbsp;•&nbsp; Design: %s &nbsp;•&nbsp; Approval: %s"
-              % (" / ".join(idea["suits"]), idea["design"], idea["approval"]), ST["cmeta"])],
+        [B.P_("Design: %s &nbsp;•&nbsp; Approval: %s" % (idea["design"], idea["approval"]), ST["cmeta"])],
         [B.P_(lab("Question.") + idea["question"], ST["cbody"])],
         [B.P_(lab("Why it is open.") + cite(idea["why"]), ST["cbody"])],
         [B.P_(lab("Practical notes.") + idea["notes"], ST["cbody"])],
@@ -250,31 +249,6 @@ def card(n, idea):
 
 def story():
     st = [NextPageTemplate("main"), PageBreak()]
-    # page 2: short note + overview table
-    st.append(B.Anchor("About this document", 0, "about"))
-    st.append(B.P_("About this document", "h1"))
-    st.append(B.Rule())
-    st.append(B.P_("This is a list of 24 research ideas for the club, grouped by emergency medicine subspecialty. Each one targets a question we could not find answered in the published literature, either in Saudi Arabia or at all.", ST["intro"]))
-    st.append(B.P_("<b>How the subspecialties were chosen.</b> We started with the two Saudi EM fellowships (paediatric EM, and EMS and disaster medicine) and added areas recognised internationally: resuscitation, toxicology, emergency ultrasound, critical care, geriatrics, palliative care, ED operations and quality, and education and AI. For each one, we searched for Saudi and international studies and kept only the questions that are still open.", ST["intro"]))
-    st.append(B.P_("<b>Who each idea suits.</b> <i>Students</i>: surveys and systematic reviews that need a supervisor but no hospital records. <i>Residents</i>: studies on ED patients or records, which need hospital ethics approval. <i>Consultants</i>: multicentre or department-level work that needs senior access.", ST["intro"]))
-    st.append(B.P_("<b>Before starting any idea</b>, the team should confirm the gap with a formal PubMed and Scopus search (and PROSPERO for reviews). Our searches were done through web search, without direct database access. No one should touch patient records before ethics approval.", ST["intro"]))
-    st.append(Spacer(1, 4))
-    rows = []
-    n = 0
-    for a in AREAS:
-        for i in a["ideas"]:
-            n += 1
-            rows.append((str(n), i["title"], a["name"], " / ".join(i["suits"])))
-    st.append(B.data_table(["No.", "Idea", "Subspecialty", "Suits"], rows,
-                           [0.9 * cm, 8.6 * cm, 4.4 * cm, B.CONTENT_W - 13.9 * cm], center_cols=(0,), pad=2.6))
-    st.append(Spacer(1, 14))
-    st.append(CondPageBreak(8 * cm))
-    st.append(B.Anchor("Where to start", 0, "start"))
-    st.append(B.P_("Where to start", ST["area"]))
-    st.append(B.Rule(thickness=0.9, space=2))
-    st.append(B.P_("If the club wants a few projects running this year, these are the easiest to launch for each group.", ST["areaintro"]))
-    st.append(B.data_table(None, [("<b>%s</b>" % a, b) for a, b in PICKS], [4.0 * cm, B.CONTENT_W - 4.0 * cm], pad=5))
-    st.append(PageBreak())
 
     # ideas by area
     n = 0
