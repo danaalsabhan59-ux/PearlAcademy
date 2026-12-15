@@ -15,6 +15,32 @@ from reportlab.platypus import (CondPageBreak, KeepTogether, NextPageTemplate, P
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build as B  # noqa: E402
+import arabic_reshaper  # noqa: E402
+from bidi.algorithm import get_display  # noqa: E402
+from reportlab.lib.enums import TA_RIGHT  # noqa: E402
+from reportlab.pdfbase import pdfmetrics  # noqa: E402
+from reportlab.pdfbase.ttfonts import TTFont  # noqa: E402
+
+pdfmetrics.registerFont(TTFont("Arabic-Bold", "/usr/share/fonts/opentype/fonts-hosny-amiri/Amiri-Bold.ttf"))
+AR_SIZE = 11
+
+
+def ar_para(text, width):
+    """Shape Arabic, wrap in logical order, then reorder each line for display (RTL)."""
+    words, lines, cur = text.split(), [], ""
+    for w in words:
+        trial = (cur + " " + w).strip()
+        shaped = get_display(arabic_reshaper.reshape(trial))
+        if cur and pdfmetrics.stringWidth(shaped, "Arabic-Bold", AR_SIZE) > width:
+            lines.append(cur)
+            cur = w
+        else:
+            cur = trial
+    if cur:
+        lines.append(cur)
+    vis = "<br/>".join(get_display(arabic_reshaper.reshape(l)) for l in lines)
+    return B.P_(vis, ParagraphStyle("ar", fontName="Arabic-Bold", fontSize=AR_SIZE, leading=AR_SIZE * 1.6,
+                                    textColor=B.TEAL, alignment=TA_RIGHT))
 
 B.COVER_SUB = "Research Ideas by Emergency Medicine Subspecialty"
 B.COVER_TAGLINE = "15 ideas • Where the gaps are"
@@ -59,6 +85,7 @@ def card(n, idea):
     lab = lambda s: '<font name="Head-Bold" color="#14284B">%s</font> ' % s  # noqa: E731
     rows = [
         [B.P_('<font color="#1A8A87">%d.</font> %s' % (n, idea["title"]), ST["ctitle"])],
+        [ar_para(idea["title_ar"], B.CONTENT_W - 24)],
         [B.P_("Design: %s &nbsp;•&nbsp; Approval: %s" % (idea["design"], idea["approval"]), ST["cmeta"])],
         [B.P_(lab("Question.") + idea["question"], ST["cbody"])],
         [B.P_(lab("Why it is open.") + cite(idea["why"]), ST["cbody"])],

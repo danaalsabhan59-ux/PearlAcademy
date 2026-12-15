@@ -23,7 +23,7 @@ cd research-portfolio/src
 python3 build.py            # writes ../EM_Club_Research_Portfolio_2026-2027.pdf
 ```
 
-Requires `reportlab` and the Caladea/Carlito fonts (`fonts-crosextra-caladea`, `fonts-crosextra-carlito`).
+Requires `reportlab`, `arabic-reshaper`, `python-bidi`, the Amiri font (`fonts-hosny-amiri`, for Arabic titles) and the Caladea/Carlito fonts (`fonts-crosextra-caladea`, `fonts-crosextra-carlito`).
 
 - `src/refs.py` – reference database. Entries that could not be fully verified carry a `note`.
 - `src/proposals_a.py`, `src/proposals_b.py` – proposal content. Write citations as `[n]`, indexed into each proposal's `refs` list. The build renumbers them in order of first appearance.
