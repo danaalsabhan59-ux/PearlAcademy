@@ -436,6 +436,20 @@ REFS.update({
         doi="10.1186/s12873-021-00541-0"),
 })
 
+REFS.update({
+    "almulhim2021": dict(
+        authors="Almulhim N, Almulhim F, Al Gharash A, Alghannam Z, Al-ghamdi RS, Alghamdi MH, Alghareeb AH, Alabdulrahman AY.",
+        title="Preference for visiting emergency department over primary health care center among population in Saudi Arabia",
+        journal="Cureus", year="2021", details="13(12):e20073",
+        doi="10.7759/cureus.20073", pmid="34900498"),
+    "aljaffary2021": dict(
+        authors="Aljaffary A, et al.",
+        title="Public awareness and utilization of 937-telephone health services in the Kingdom of Saudi Arabia before and during the COVID-19 pandemic: longitudinal study",
+        journal="J Med Internet Res", year="2021", details="23(7):e27618",
+        doi="10.2196/27618",
+        note="Full author list to be confirmed on the journal page."),
+})
+
 
 def ref_url(r):
     if r.get("doi"):
