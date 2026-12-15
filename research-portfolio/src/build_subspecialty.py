@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build as B  # noqa: E402
 
 B.COVER_SUB = "Research Ideas by Emergency Medicine Subspecialty"
-B.COVER_TAGLINE = "24 ideas • Where the gaps are"
+B.COVER_TAGLINE = "15 ideas • Where the gaps are"
 B.COVER_FOR = "President, Emergency Medicine Club"
 B.COVER_DOC = "Research ideas for discussion and selection"
 B.COVER_FOOT = "Prepared for the Emergency Medicine Club, Majmaah University. For internal discussion."
@@ -25,179 +25,8 @@ B.FOOTER_TEXT = "Emergency Medicine Club  |  Research ideas 2026–2027"
 
 S, R, C = "Students", "Residents", "Consultants"
 
-# Each idea: title, suits, design, approval, question, why (with {ref} keys), notes.
-AREAS = [
-    dict(name="Resuscitation and Cardiac Arrest",
-         intro="Saudi Arabia now has a national cardiac arrest registry, but regional evidence is still scattered, and we know little about why bystanders hold back.",
-         ideas=[
-             dict(title="Survival after out-of-hospital cardiac arrest in the Gulf: a systematic review and meta-analysis",
-                  suits=[S, R], design="Systematic review", approval="Not needed (published data)",
-                  question="What are the pooled rates of bystander CPR, return of circulation and survival after cardiac arrest in GCC countries?",
-                  why="The only regional review is a scoping review of studies up to 2019 and gives no pooled numbers {batt2021}. Since then the Saudi registry has reported 2.9% survival to discharge {sohar2024}.",
-                  notes="About 6 months. Register on PROSPERO first."),
-             dict(title="Why people hesitate to give CPR to a stranger: gender, legal and cultural barriers in Saudi Arabia",
-                  suits=[S], design="Cross-sectional survey", approval="University ethics committee",
-                  question="How many adults would hesitate to do CPR on someone of the opposite sex, and why?",
-                  why="Saudi surveys measure CPR knowledge and general willingness {alsabri2024}. None asks about the opposite-sex victim or fear of legal trouble. In a US survey, fear of being accused of inappropriate touching was the main reason men gave for not helping a woman {shelton2024}.",
-                  notes="Online survey, around 400 adults, short scenarios with male and female victims."),
-         ]),
-    dict(name="EMS, Disaster and Environmental Medicine",
-         intro="EMS and disaster medicine is a Saudi fellowship. Much of the published prehospital data comes from Riyadh city, and smaller governorates such as Majmaah are rarely studied.",
-         ideas=[
-             dict(title="Prehospital delay and ambulance use in stroke patients from governorates outside Riyadh city",
-                  suits=[R, C], design="Prospective cross-sectional", approval="Hospital ethics committee (MOH)",
-                  question="How long do stroke patients from smaller governorates take to reach hospital, and does arriving by ambulance shorten the delay?",
-                  why="In Riyadh, about 56% of stroke patients arrived after 4.5 hours, and living outside the city predicted delay {alkhathaami2018}. Actual delays for patients from the smaller governorates have not been measured.",
-                  notes="200 to 250 patients or caregivers interviewed within 72 hours of admission. Recruitment is the slow part."),
-             dict(title="Awareness and use of 997 and the Asefny app: urban versus rural adults",
-                  suits=[S], design="Cross-sectional survey", approval="University ethics committee",
-                  question="Do rural residents know and use 997 and Asefny less than urban residents?",
-                  why="The latest national figure (66% knew the EMS number) comes from a survey run during COVID-19 and does not compare rural with urban areas {aljabri2022}.",
-                  notes="Online plus face-to-face in villages; around 800 adults."),
-             dict(title="Mass-casualty triage skills of final-year medical students and interns across Saudi colleges",
-                  suits=[S], design="Multicentre survey with triage cases", approval="University ethics committee",
-                  question="How many final-year students and interns triage standard mass-casualty cases correctly?",
-                  why="Saudi evidence comes from small single-site studies, such as a simulation study of 32 students {doumi2024}. The Kingdom's mass gatherings make this a practical question {memish2014}.",
-                  notes="15 to 20 START triage cases online; collaborators in at least six colleges."),
-             dict(title="Heat illness knowledge and prevention among outdoor workers in Majmaah",
-                  suits=[S], design="Cross-sectional survey", approval="University ethics committee + employer permission",
-                  question="Do outdoor workers recognise heatstroke and know what to do?",
-                  why="Saudi heat-illness research has focused on pilgrims and military personnel {aljohani2023}. Heatstroke carries high ICU mortality {bouchama2022}.",
-                  notes="Interview-based, in several languages; around 420 workers."),
-         ]),
-    dict(name="Paediatric Emergency Medicine",
-         intro="Paediatric EM is a Saudi fellowship. Two well-known problems lack local data: overuse of head CT and diabetic ketoacidosis at first diagnosis.",
-         ideas=[
-             dict(title="Head CT use and PECARN rule adherence in children with minor head injury",
-                  suits=[R], design="Retrospective cohort", approval="Hospital ethics committee (MOH)",
-                  question="How many low-risk children by PECARN still get a head CT?",
-                  why="PECARN identifies children who can safely skip CT {kuppermann2009}. In Qatar, more than 45% of paediatric head CTs for minor injury were not indicated {elmoheen2021}. We found no Saudi audit of actual practice.",
-                  notes="400 to 500 children over two years; a paediatric EM supervisor is needed."),
-             dict(title="Diabetic ketoacidosis at diagnosis of type 1 diabetes in Saudi children: a meta-analysis",
-                  suits=[S], design="Systematic review", approval="Not needed (published data)",
-                  question="How often do Saudi children present in DKA at diagnosis, and is it improving?",
-                  why="A 2012 international review placed Saudi Arabia among the highest rates in the world {ushersmith2012}. There is no updated Saudi pooled estimate.",
-                  notes="About 6 months; include time trends."),
-         ]),
-    dict(name="Toxicology and Envenomation",
-         intro="Toxicology is a recognised subspecialty internationally. Scorpion and snake bites are a local problem, but the evidence is thin.",
-         ideas=[
-             dict(title="Snakebite outcomes and antivenom use in the Arabian Peninsula: a systematic review",
-                  suits=[S, R], design="Systematic review", approval="Not needed (published data)",
-                  question="How often do snakebite patients develop systemic toxicity, receive antivenom, or die?",
-                  why="The only regional synthesis is a 2023 scoping review (28 studies, 16,602 cases) with no pooled outcomes {alsahabi2023}.",
-                  notes="About 6 months."),
-             dict(title="First aid for scorpion stings: what residents of Majmaah and nearby villages know and do",
-                  suits=[S], design="Cross-sectional survey", approval="University ethics committee",
-                  question="Do residents know the correct first aid for a scorpion sting and when to go to hospital?",
-                  why="Saudi scorpion studies are hospital-based {alhelail2024}. We found no community survey of first-aid knowledge or harmful traditional practices.",
-                  notes="Around 400 adults; face-to-face in villages."),
-         ]),
-    dict(name="Emergency Ultrasound (POCUS)",
-         intro="Saudi studies show emergency physicians use ultrasound but face training and workflow barriers. Nobody has looked at department-level credentialing and quality review.",
-         ideas=[
-             dict(title="POCUS credentialing, image archiving and quality review in Saudi emergency departments",
-                  suits=[C], design="National survey of ED directors", approval="University ethics committee",
-                  question="How many Saudi EDs have a formal process for credentialing doctors in POCUS and reviewing their scans?",
-                  why="Saudi studies ask individual doctors about knowledge and barriers {almulhim2024} {abuguyan2024}. None describes department policies.",
-                  notes="One respondent per ED (director or ultrasound lead); needs consultant networks to reach them."),
-         ]),
-    dict(name="Critical Care and Sepsis in the ED",
-         intro="Critically ill patients sometimes wait in the ED for an ICU bed or a transfer. Saudi data come from tertiary centres.",
-         ideas=[
-             dict(title="qSOFA, NEWS2 or SIRS at triage: which predicts death in suspected infection?",
-                  suits=[R], design="Retrospective accuracy study", approval="Hospital ethics committee (MOH)",
-                  question="Which triage score best predicts in-hospital death in adults with suspected infection at a regional hospital?",
-                  why="A Riyadh study found NEWS sensitive but not specific {almutary2020}. The 2021 sepsis guidelines advise against using qSOFA alone {evans2021}. No head-to-head comparison exists from a regional Saudi hospital.",
-                  notes="540 to 810 patients; ROC analysis."),
-             dict(title="ED boarding of critically ill patients and mortality in a regional hospital",
-                  suits=[R, C], design="Retrospective cohort", approval="Hospital ethics committee (MOH)",
-                  question="Is longer ED boarding before ICU admission or transfer linked to higher mortality outside tertiary centres?",
-                  why="At a tertiary centre in Riyadh, longer boarding before ICU admission was linked to higher mortality {alqahtani2017}. Regional hospitals rely on transfers and have not been studied.",
-                  notes="12 to 24 months of ICU admissions and transfers."),
-         ]),
-    dict(name="Geriatric Emergency Medicine",
-         intro="Saudi ED research on older patients has focused mainly on falls. Delirium has not been studied.",
-         ideas=[
-             dict(title="How often is delirium present, and missed, in older patients in a Saudi ED?",
-                  suits=[R], design="Prospective cross-sectional", approval="Hospital ethics committee (MOH)",
-                  question="What proportion of patients aged 65 and over have delirium on the 4AT, and how many were recognised by the treating team?",
-                  why="We found no Saudi ED delirium study; local work has looked at falls {aleid2023}. Elsewhere, delirium detection dropped back once dedicated screeners left {megedbook2024}.",
-                  notes="About 300 consecutive patients; residents can be trained on the 4AT in under an hour."),
-         ]),
-    dict(name="Pain and Haematological Emergencies",
-         intro="Sickle cell disease is common in Saudi Arabia, and delayed pain relief is a known problem worldwide.",
-         ideas=[
-             dict(title="Time to first analgesia for sickle cell pain crises in the ED: a meta-analysis",
-                  suits=[S], design="Systematic review", approval="Not needed (published data)",
-                  question="How long do patients in a sickle cell pain crisis wait for their first analgesic, and what causes delay?",
-                  why="Guidelines call for rapid analgesia {brandow2020}. A 2025 study found a median of 65 minutes with ESI 2 triage against 178 minutes with ESI 3 {abuhaimed2025}. No review has pooled this.",
-                  notes="About 6 months."),
-             dict(title="Sickle cell patients' own experience of ED pain management and stigma",
-                  suits=[S, R], design="Cross-sectional survey", approval="Hospital ethics committee (clinic recruitment)",
-                  question="How do adults with sickle cell disease rate their last ED visit for a pain crisis?",
-                  why="Saudi studies on sickle cell pain management in the ED surveyed doctors and nurses. We found none that asks patients directly.",
-                  notes="250 to 350 adults through haematology clinics and support groups."),
-         ]),
-    dict(name="ED Operations, Quality and Patient Safety",
-         intro="Crowding, boarding and return visits are core ED quality issues. National data exist; patient-level regional data do not.",
-         ideas=[
-             dict(title="Return visits within 72 hours that end in admission: how many were preventable?",
-                  suits=[R, C], design="Retrospective cohort with case review", approval="Hospital ethics committee (MOH)",
-                  question="What proportion of 72-hour returns admitted to hospital were judged preventable by two reviewers?",
-                  why="Saudi studies describe return rates and broad causes in tertiary hospitals {alshahrani2020}. None applies a structured preventability review in a regional ED. The 72-hour cut-off itself is debated {rising2014}.",
-                  notes="Needs two consultant reviewers; non-punitive, coordinated with the quality department."),
-             dict(title="Length of stay and boarding in a regional ED: what drives the delays?",
-                  suits=[R], design="Retrospective cohort", approval="Hospital ethics committee (MOH)",
-                  question="Which patient and system factors predict an ED stay longer than 4 hours?",
-                  why="A national analysis of 1.57 million visits found shift, season, acuity and hospital type predicted longer stays {alharbi2023}, but did not look at patient-level detail in regional hospitals. Boarding is linked to mortality {singer2011}.",
-                  notes="500 to 800 visits sampled across a year."),
-             dict(title="Does Ramadan change ED attendance? A systematic review and meta-analysis",
-                  suits=[S], design="Systematic review", approval="Not needed (published data)",
-                  question="Do ED visit numbers and presentation patterns change during Ramadan?",
-                  why="The existing reviews are narrative and searched a single database {beshyah2023}. Individual studies disagree.",
-                  notes="About 6 months; locally relevant and quick to start."),
-             dict(title="Non-urgent ED visits in Saudi Arabia: a meta-analysis",
-                  suits=[S], design="Systematic review", approval="Not needed (published data)",
-                  question="What share of Saudi ED visits are non-urgent, and why do patients come?",
-                  why="Single-centre studies report very different figures, for example 78.5% of non-life-threatening visits in one western hospital {alotmy2020}. There is no pooled estimate.",
-                  notes="About 6 months."),
-         ]),
-    dict(name="Palliative and End-of-Life Care in the ED",
-         intro="Some patients die in the ED before they are admitted. Saudi research on do-not-resuscitate decisions consists of attitude surveys, not audits of practice.",
-         ideas=[
-             dict(title="End-of-life care for patients who die in the ED: code status, timing and palliative input",
-                  suits=[R, C], design="Retrospective record review", approval="Hospital ethics committee (MOH)",
-                  question="For patients who die in the ED, how often is code status documented before death, and how often is palliative care involved?",
-                  why="Saudi studies of DNR describe clinicians' attitudes {madadin2019}. We found no audit of what actually happens to dying patients in the ED.",
-                  notes="All ED deaths over 1 to 2 years; sensitive topic, so involve the hospital ethics office early."),
-         ]),
-    dict(name="Education, Artificial Intelligence and Workforce",
-         intro="AI triage tools are being tested worldwide. Burnout and violence affect ED staff, but Saudi evidence is mostly from single regions.",
-         ideas=[
-             dict(title="AI language models versus triage nurses and interns for CTAS triage",
-                  suits=[S, R], design="Comparative study using written cases", approval="University ethics committee",
-                  question="Do current AI models assign CTAS levels as accurately as experienced triage nurses and interns?",
-                  why="Studies abroad used other triage systems and found AI tends to over-triage {masanneck2024} {arslan2025}. A Riyadh study compared one chatbot with physicians {alomari2025}. None compared AI with nurses and interns using CTAS.",
-                  notes="120 to 150 written cases; no patient data involved."),
-             dict(title="Burnout among ED physicians and nurses across Saudi regions",
-                  suits=[R], design="Multicentre survey", approval="University + each hospital",
-                  question="How common is burnout among ED staff, and is it linked to boarding, night shifts and violence?",
-                  why="About 40% of emergency physicians show high emotional exhaustion worldwide {zhang2020}. Saudi studies cover single regions {alqahtani2019} or residents only {jamjoom2024}.",
-                  notes="500 to 600 staff across 8 to 10 EDs."),
-             dict(title="Violence against ED staff in Saudi Arabia: a meta-analysis",
-                  suits=[S], design="Systematic review", approval="Not needed (published data)",
-                  question="What is the pooled prevalence of verbal and physical violence against Saudi ED staff?",
-                  why="A 2025 Saudi review covered all settings and did not pool results {alhomoud2025}. Globally, 61.9% of health workers report exposure {liu2019}.",
-                  notes="About 6 months."),
-         ]),
-]
-
-PICKS = [
-    ("Students, starting now", "Ideas 1 (cardiac arrest review) and 15 (sickle cell analgesia review): no ethics approval, publishable, about 6 months each. Idea 2 (CPR barriers survey) needs only university approval."),
-    ("Residents", "Idea 14 (delirium in older patients) and Idea 7 (PECARN audit): clear gaps, a single site is enough, strong clinical value."),
-    ("Consultants", "Idea 11 (POCUS credentialing) and Idea 17 (preventable return visits): need senior access and reviewers, and give results the department can act on."),
-]
+# Each idea: title, design, approval, question, why (with {ref} keys), notes.
+from areas_v2 import AREAS  # noqa: E402
 
 # ---------------------------------------------------------------- styles --
 T = B.colors
@@ -244,7 +73,7 @@ def card(n, idea):
         ("TOPPADDING", (0, 0), (0, 0), 7), ("BOTTOMPADDING", (0, -1), (-1, -1), 8),
         ("BOTTOMPADDING", (0, 1), (0, 1), 4),
     ]))
-    return KeepTogether([t, Spacer(1, 8)])
+    return [t, Spacer(1, 8)]
 
 
 def story():
@@ -253,14 +82,14 @@ def story():
     # ideas by area
     n = 0
     for a in AREAS:
-        st.append(CondPageBreak(7 * cm))
-        st.append(B.Anchor(a["name"], 0, "a%d" % AREAS.index(a)))
-        st.append(B.P_(a["name"], ST["area"]))
-        st.append(B.Rule(thickness=0.9, space=2))
-        st.append(B.P_(a["intro"], ST["areaintro"]))
-        for i in a["ideas"]:
+        head = [B.Anchor(a["name"], 0, "a%d" % AREAS.index(a)), B.P_(a["name"], ST["area"]),
+                B.Rule(thickness=0.9, space=2), B.P_(a["intro"], ST["areaintro"])]
+        for k, i in enumerate(a["ideas"]):
             n += 1
-            st.append(card(n, i))
+            if k == 0:
+                st.append(KeepTogether(head + card(n, i)))
+            else:
+                st.append(KeepTogether(card(n, i)))
         st.append(Spacer(1, 6))
 
     # references

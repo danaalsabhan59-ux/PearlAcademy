@@ -412,6 +412,30 @@ REFS.update({
         doi="10.7759/cureus.6510"),
 })
 
+# ---- references verified for the revised subspecialty edition ----
+REFS.update({
+    "alzahrani2020": dict(
+        authors="Al Zahrani O, Hanafy E, Mukhtar O, Sanad A, Yassin W.",
+        title="Outcomes of multidisciplinary team interventions in the management of sickle cell disease patients with opioid use disorders: a retrospective cohort study",
+        journal="Saudi Med J", year="2020", details="41(10):1104-1110",
+        doi="10.15537/smj.2020.10.25386", pmid="33026052"),
+    "glassberg2013": dict(
+        authors="Glassberg JA, Tanabe P, Chow A, et al.",
+        title="Emergency provider analgesic practices and attitudes toward patients with sickle cell disease",
+        journal="Ann Emerg Med", year="2013", details="62(4):293-302.e10",
+        doi="10.1016/j.annemergmed.2013.02.004", pmid="23561465"),
+    "khojah2023": dict(
+        authors="Khojah IM, Alsubaie MA, Alhudaifi SA, Alyazidi AS, Alghamdi MK, Bakhsh AA, Reda WR.",
+        title="Demographics and clinical presentations of patients visiting the emergency department during the holy month of Ramadan: a three-year retrospective study in a Muslim-majority country",
+        journal="Cureus", year="2023", details="15(6):e40373",
+        doi="10.7759/cureus.40373", pmid="37456405"),
+    "alshaibi2021": dict(
+        authors="Alshaibi S, AlBassri T, AlQeuflie S, Philip W, Alharthy N.",
+        title="Pediatric triage variations among nurses, pediatric and emergency residents using the Canadian triage and acuity scale",
+        journal="BMC Emerg Med", year="2021", details="21(1)",
+        doi="10.1186/s12873-021-00541-0"),
+})
+
 
 def ref_url(r):
     if r.get("doi"):
