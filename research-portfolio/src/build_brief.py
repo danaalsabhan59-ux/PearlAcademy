@@ -222,8 +222,7 @@ def main():
     for pid, b in BRIEF.items():
         for k in b["refs"]:
             assert k in B.REFS, (pid, k)
-    doc = B.PortfolioDoc(out)
-    doc.multiBuild(story(), canvasmaker=B.NumberedCanvas)
+    B.build_doc(out, story)
     print("written", os.path.abspath(out))
 
 

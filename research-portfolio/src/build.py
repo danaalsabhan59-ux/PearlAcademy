@@ -14,7 +14,6 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import cm, mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.pdfgen import canvas as rl_canvas
 from reportlab.platypus import (BaseDocTemplate, CondPageBreak, Flowable, Frame, KeepTogether,
                                 ListFlowable, ListItem, NextPageTemplate, PageBreak, PageTemplate,
                                 Paragraph, Spacer, Table, TableStyle)
@@ -266,7 +265,7 @@ class PortfolioDoc(BaseDocTemplate):
                       topPadding=0, bottomPadding=0)
         self.addPageTemplates([
             PageTemplate(id="cover", frames=[frame], onPage=draw_cover),
-            PageTemplate(id="main", frames=[frame]),
+            PageTemplate(id="main", frames=[frame], onPage=draw_page_decor),
         ])
 
     def afterFlowable(self, fl):
@@ -276,51 +275,54 @@ class PortfolioDoc(BaseDocTemplate):
             self.notify("TOCEntry", (fl.level, fl.text, self.page, fl.key))
 
 
-class NumberedCanvas(rl_canvas.Canvas):
-    def __init__(self, *a, **kw):
-        super().__init__(*a, **kw)
-        self._saved = []
+TOTAL_PAGES = 0  # set by build_doc() after a first counting pass
 
-    def showPage(self):
-        self._saved.append(dict(self.__dict__))
-        self._startPage()
 
-    def save(self):
-        total = len(self._saved)
-        for st in self._saved:
-            self.__dict__.update(st)
-            if self._pageNumber > 1:
-                self.draw_decor(total)
-            super().showPage()
-        super().save()
+def draw_page_decor(c, doc):
+    """Header and footer for every page after the cover (drawn directly, so internal links stay correct)."""
+    _decor(c, c.getPageNumber(), TOTAL_PAGES)
 
-    def draw_decor(self, total):
-        self.saveState()
-        # header
-        y = PAGE_H - 1.45 * cm
-        self.setFont("Head-Bold", 8.6)
-        self.setFillColor(NAVY)
-        self.drawString(LM, y, "EMERGENCY MEDICINE CLUB")
-        self.setFont("Head", 8.6)
-        self.setFillColor(GREY)
-        self.drawString(LM + self.stringWidth("EMERGENCY MEDICINE CLUB", "Head-Bold", 8.6) + 6, y,
-                        "Scientific Research Portfolio")
-        self.drawRightString(PAGE_W - RM, y, "Majmaah University – College of Medicine")
-        self.setStrokeColor(TEAL)
-        self.setLineWidth(0.9)
-        self.line(LM, y - 6, PAGE_W - RM, y - 6)
-        # footer
-        fy = 1.25 * cm
-        self.setStrokeColor(RULE)
-        self.setLineWidth(0.5)
-        self.line(LM, fy + 10, PAGE_W - RM, fy + 10)
-        self.setFont("Head", 8.5)
-        self.setFillColor(GREY)
-        self.drawString(LM, fy, FOOTER_TEXT)
-        self.setFillColor(NAVY)
-        self.setFont("Head-Bold", 8.5)
-        self.drawRightString(PAGE_W - RM, fy, "Page %d of %d" % (self._pageNumber, total))
-        self.restoreState()
+
+def _decor(c, page, total):
+    c.saveState()
+    # header
+    y = PAGE_H - 1.45 * cm
+    c.setFont("Head-Bold", 8.6)
+    c.setFillColor(NAVY)
+    c.drawString(LM, y, "EMERGENCY MEDICINE CLUB")
+    c.setFont("Head", 8.6)
+    c.setFillColor(GREY)
+    c.drawString(LM + c.stringWidth("EMERGENCY MEDICINE CLUB", "Head-Bold", 8.6) + 6, y,
+                    "Scientific Research Portfolio")
+    c.drawRightString(PAGE_W - RM, y, "Majmaah University – College of Medicine")
+    c.setStrokeColor(TEAL)
+    c.setLineWidth(0.9)
+    c.line(LM, y - 6, PAGE_W - RM, y - 6)
+    # footer
+    fy = 1.25 * cm
+    c.setStrokeColor(RULE)
+    c.setLineWidth(0.5)
+    c.line(LM, fy + 10, PAGE_W - RM, fy + 10)
+    c.setFont("Head", 8.5)
+    c.setFillColor(GREY)
+    c.drawString(LM, fy, FOOTER_TEXT)
+    c.setFillColor(NAVY)
+    c.setFont("Head-Bold", 8.5)
+    c.drawRightString(PAGE_W - RM, fy, ("Page %d of %d" % (page, total)) if total else ("Page %d" % page))
+    c.restoreState()
+
+
+def build_doc(out, story_fn, doc_cls=None):
+    """Build twice: first to count pages, then with the correct 'Page X of Y'."""
+    global TOTAL_PAGES
+    doc_cls = doc_cls or PortfolioDoc
+    TOTAL_PAGES = 0
+    d = doc_cls(out)
+    d.multiBuild(story_fn())
+    TOTAL_PAGES = d.page
+    d = doc_cls(out)
+    d.multiBuild(story_fn())
+    return d
 
 
 def draw_cover(c, doc):
@@ -885,8 +887,7 @@ def main():
     unused = set(REFS) - set(used_refs())
     if unused:
         print("WARNING: defined but unused refs:", unused)
-    doc = PortfolioDoc(out)
-    doc.multiBuild(build_story(), canvasmaker=NumberedCanvas)
+    build_doc(out, build_story)
     print("written", os.path.abspath(out))
 
 

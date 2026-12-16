@@ -166,8 +166,7 @@ def main():
         for k in i["refs"]:
             assert k in B.REFS, (i["id"], k)
         assert len(i["scores"]) == 10
-    doc = B.PortfolioDoc(out)
-    doc.multiBuild(story(), canvasmaker=B.NumberedCanvas)
+    B.build_doc(out, story)
     print("written", os.path.abspath(out))
 
 

@@ -138,8 +138,7 @@ def main():
             for k in re.findall(r"\{(\w+)\}", i["why"]):
                 assert k in B.REFS, k
     # build twice so reference numbering is stable (cite() fills REF_ORDER while building the story)
-    doc = B.PortfolioDoc(out)
-    doc.multiBuild(story(), canvasmaker=B.NumberedCanvas)
+    B.build_doc(out, story)
     print("written", os.path.abspath(out), "ideas:", sum(len(a["ideas"]) for a in AREAS), "refs:", len(REF_ORDER))
 
 
