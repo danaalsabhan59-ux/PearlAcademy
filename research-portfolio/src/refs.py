@@ -450,6 +450,40 @@ REFS.update({
         note="Full author list to be confirmed on the journal page."),
 })
 
+REFS.update({
+    "freiermuth2014": dict(
+        authors="Freiermuth CE, Haywood C, Silva S, Cline DM, Kayle M, Sullivan D, Thornton V, Tanabe P.",
+        title="Attitudes toward patients with sickle cell disease in a multicenter sample of emergency department providers",
+        journal="Adv Emerg Nurs J", year="2014", details="36(4):335-347",
+        doi="10.1097/TME.0000000000000036"),
+    "strobe2007": dict(
+        authors="von Elm E, Altman DG, Egger M, Pocock SJ, Gotzsche PC, Vandenbroucke JP.",
+        title="The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) statement: guidelines for reporting observational studies",
+        journal="Lancet", year="2007", details="370(9596):1453-1457",
+        doi="10.1016/S0140-6736(07)61602-X"),
+    "icmje": dict(
+        authors="International Committee of Medical Journal Editors.",
+        title="Defining the role of authors and contributors",
+        journal="ICMJE Recommendations", year="accessed 2026", details="",
+        url="https://www.icmje.org/recommendations/browse/roles-and-responsibilities/defining-the-role-of-authors-and-contributors.html"),
+    "mu_forms": dict(
+        authors="Majmaah University.",
+        title="Research ethics committee: forms and documents (online submission)",
+        journal="Majmaah University website", year="accessed 2026", details="",
+        url="https://www.mu.edu.sa/en/node/219050"),
+    "mu_irb_req": dict(
+        authors="Majmaah University.",
+        title="Research ethics: IRB approval requirements (presentation)",
+        journal="Majmaah University website", year="2021", details="",
+        url="https://www.mu.edu.sa/sites/default/files/2021-03/%D8%A7%D8%AE%D9%84%D8%A7%D9%82%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D8%AD%D8%AB%20%D8%A7%D9%84%D8%B9%D9%84%D9%85%D9%8A_1.pdf",
+        note="Undated slides; confirm the current checklist with the committee."),
+    "moh_hospitals": dict(
+        authors="Saudi Ministry of Health.",
+        title="Directory of Ministry of Health hospitals by health cluster",
+        journal="MOH website", year="accessed 2026", details="",
+        url="https://www.moh.gov.sa/Documents/Hospitals.pdf"),
+})
+
 
 def ref_url(r):
     if r.get("doi"):
