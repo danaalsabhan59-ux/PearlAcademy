@@ -2,7 +2,7 @@
 """Bilingual (English / Arabic) scientific programme for the
 Disaster & Mass Gathering Medicine Course.
 
-Usage:  python3 build_course_program.py [output.pdf] [logo.png]
+Usage:  python3 build_course_program.py [--days=2|4] [output.pdf] [logo.png]
 """
 import os
 import sys
@@ -107,6 +107,35 @@ DAYS = [
 ]
 DAY_AR = ["اليوم الأول", "اليوم الثاني", "اليوم الثالث", "اليوم الرابع"]
 
+BREAK = (15, "Break", "استراحة", [])
+DAYS_2 = [
+    dict(en="Disaster Medicine, Preparedness & Triage", ar="طب الكوارث والتأهب والفرز", sessions=[
+        DAYS[0]["sessions"][0],
+        (20,) + DAYS[0]["sessions"][1][1:],
+        (35, "The Hospital Response", "استجابة المستشفى", DAYS[0]["sessions"][2][3] + DAYS[0]["sessions"][3][3]),
+        BREAK,
+        (35, "Mass Casualty Incidents & Disaster Triage", "حوادث الإصابات الجماعية والفرز في الكوارث",
+         DAYS[1]["sessions"][0][3] + DAYS[1]["sessions"][1][3]),
+        DAYS[1]["sessions"][2],
+        (35,) + DAYS[1]["sessions"][3][1:],
+    ]),
+    dict(en="Disaster Injuries & Mass Gathering Medicine", ar="إصابات الكوارث وطب التجمعات البشرية", sessions=[
+        DAYS[2]["sessions"][0],
+        DAYS[2]["sessions"][1],
+        DAYS[2]["sessions"][2],
+        DAYS[2]["sessions"][3],
+        BREAK,
+        DAYS[3]["sessions"][0],
+        (40,) + DAYS[3]["sessions"][1][1:],
+        (15,) + DAYS[3]["sessions"][2][1:],
+    ]),
+]
+PLANS = {
+    4: dict(days=DAYS, per_day=90, en="4 days &nbsp;&#8226;&nbsp; 90 minutes per day", ar="4 أيام • 90 دقيقة يوميًا"),
+    2: dict(days=DAYS_2, per_day=180, en="2 days &nbsp;&#8226;&nbsp; 3 hours per day", ar="يومان • 3 ساعات يوميًا"),
+}
+PLAN = PLANS[4]
+
 # ------------------------------------------------------------------ helpers --
 EN_T = ParagraphStyle("ent", fontName="Head-Bold", fontSize=9.6, leading=12, textColor=NAVY)
 EN_B = ParagraphStyle("enb", fontName="Head", fontSize=8.6, leading=11.2, textColor=colors.HexColor("#27303A"),
@@ -157,6 +186,13 @@ def ar_par(text, font, size, width, color, lead=1.45):
                                     alignment=TA_RIGHT))
 
 
+def break_row(minutes, wcol):
+    st = ParagraphStyle("br", fontName="Head", fontSize=8.4, leading=10, textColor=GREY)
+    return [Paragraph('<font name="Head-Bold" color="#6B7785">%d min</font>' % minutes,
+                      ParagraphStyle("bm", parent=st, alignment=TA_CENTER)),
+            Paragraph("<i>Break</i>", st), ar_par("استراحة", "Ar", 8.4, wcol - 8, GREY, 1.3)]
+
+
 def session_row(minutes, en, ar, topics, wcol):
     time = Table([[Paragraph('<font name="Head-Bold" size="12" color="#14284B">%d</font><br/>'
                              '<font name="Head" size="7" color="#6B7785">min</font>' % minutes,
@@ -183,14 +219,18 @@ def day_block(i, d):
                               ("TOPPADDING", (0, 0), (-1, -1), 5), ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
                               ("LINEBELOW", (0, 0), (-1, -1), 2.5, TEAL)]))
     wcol = (W - 1.3 * cm - 0.3 * cm) / 2
-    rows = [session_row(m, en, ar, tp, wcol) for m, en, ar, tp in d["sessions"]]
+    rows = [break_row(m, wcol) if not tp else session_row(m, en, ar, tp, wcol) for m, en, ar, tp in d["sessions"]]
     t = Table(rows, colWidths=[1.3 * cm + 0.3 * cm, wcol, wcol])
     t.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LINEBELOW", (0, 0), (-1, -2), 0.5, RULE),
                            ("LEFTPADDING", (0, 0), (0, -1), 0), ("RIGHTPADDING", (0, 0), (0, -1), 6),
                            ("LEFTPADDING", (1, 0), (-1, -1), 6), ("RIGHTPADDING", (1, 0), (-1, -1), 4),
                            ("TOPPADDING", (0, 0), (-1, -1), 4), ("BOTTOMPADDING", (0, 0), (-1, -1), 4)]))
     total = sum(s[0] for s in d["sessions"])
-    assert total == 90, (i, total)
+    assert total == PLAN["per_day"], (i, total)
+    brk = [r for r, x in enumerate(d["sessions"]) if not x[3]]
+    for r in brk:
+        t.setStyle(TableStyle([("BACKGROUND", (0, r), (-1, r), colors.HexColor("#F3F5F8")),
+                               ("TOPPADDING", (0, r), (-1, r), 2), ("BOTTOMPADDING", (0, r), (-1, r), 2)]))
     return KeepTogether([head, t, Spacer(1, 9)])
 
 
@@ -233,11 +273,11 @@ def title_block():
          Spacer(1, 2),
          Paragraph(COURSE_EN, ParagraphStyle("ct", fontName="Head-Bold", fontSize=18, leading=22, textColor=NAVY)),
          Spacer(1, 3),
-         Paragraph("For medical students, interns and residents<br/>4 days &nbsp;&#8226;&nbsp; 90 minutes per day",
+         Paragraph("For medical students, interns and residents<br/>" + PLAN["en"],
                    ParagraphStyle("cs", fontName="Head", fontSize=8.6, leading=12, textColor=GREY))],
         [ar_par("البرنامج العلمي", "Ar-Bold", 10, 7 * cm, TEAL, 1.2),
          ar_par(COURSE_AR, "Ar-Bold", 14, 8.2 * cm, NAVY, 1.45),
-         ar_par("لطلاب الطب وأطباء الامتياز والمقيمين • 4 أيام • 90 دقيقة يوميًا", "Ar", 8.4, 8 * cm, GREY, 1.5)],
+         ar_par("لطلاب الطب وأطباء الامتياز والمقيمين • " + PLAN["ar"], "Ar", 8.4, 8 * cm, GREY, 1.5)],
     ]], colWidths=[W * 0.52, W * 0.48])
     t.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0),
                            ("RIGHTPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0)]))
@@ -245,14 +285,18 @@ def title_block():
 
 
 def main():
-    out = sys.argv[1] if len(sys.argv) > 1 else "Disaster_Mass_Gathering_Medicine_Course_Program.pdf"
-    logo = sys.argv[2] if len(sys.argv) > 2 else None
+    global PLAN
+    args = [a for a in sys.argv[1:] if not a.startswith("--days=")]
+    days = [int(a.split("=")[1]) for a in sys.argv[1:] if a.startswith("--days=")]
+    PLAN = PLANS[days[0] if days else 4]
+    out = args[0] if args else "Disaster_Mass_Gathering_Medicine_Course_Program.pdf"
+    logo = args[1] if len(args) > 1 else None
     doc = BaseDocTemplate(out, pagesize=A4, leftMargin=M, rightMargin=M, topMargin=M + 2.5 * cm, bottomMargin=1.7 * cm,
                           title=COURSE_EN + " - Scientific Program", author="Emergency Medicine Club, Majmaah University")
     frame = Frame(M, 1.7 * cm, W, PAGE_H - (M + 2.5 * cm) - 1.7 * cm, leftPadding=0, rightPadding=0, topPadding=0,
                   bottomPadding=0)
     doc.addPageTemplates([PageTemplate(id="p", frames=[frame], onPage=lambda c, d: draw_page(c, d, logo))])
-    story = [title_block(), Spacer(1, 10)] + [day_block(i, d) for i, d in enumerate(DAYS)]
+    story = [title_block(), Spacer(1, 10)] + [day_block(i, d) for i, d in enumerate(PLAN["days"])]
     doc.build(story)
     print("written", out)
 
