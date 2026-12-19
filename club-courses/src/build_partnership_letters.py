@@ -50,13 +50,15 @@ def body_ar(yours, the):
     ], [
         "المراجعة العلمية للمحتوى والمحاور المقترحة.",
         "ترشيح المختصين للمشاركة في تقديم المحاور العلمية.",
-        "بحث إمكانية إصدار شهادات حضور مشتركة للمشاركين.",
+        "المشاركة في إصدار شهادات حضور مشتركة للمشاركين، تحمل شعارات الجهات الشريكة.",
         "إدراج الهوية المؤسسية لل" + the[2:] + " بصفتها شريكًا علميًا، وفق الضوابط المعتمدة لدى الطرفين."
         if the in ("الجمعية", "الهيئة") else
         "إدراج الهوية المؤسسية لل" + the[2:] + " بصفته شريكًا علميًا، وفق الضوابط المعتمدة لدى الطرفين.",
     ], [
         "على أن تتولى كلية الطب، ممثلةً بنادي طب الطوارئ، المهام التنظيمية والإدارية والإعلامية "
-        "المتعلقة بالدورة، بالتنسيق مع " + yours + ". ومرفق لسعادتكم البرنامج العلمي المقترح للدورة.",
+        "المتعلقة بالدورة، بالتنسيق مع " + yours + ". علمًا بأن الكلية تتواصل مع عدد من الجهات ذات العلاقة لدعم الدورة، "
+        "على أن تُصدر شهادات الحضور بشكل مشترك باسم جميع الجهات الشريكة. ومرفق لسعادتكم البرنامج "
+        "العلمي المقترح للدورة.",
         "نأمل التكرم بدراسة الطلب والإفادة بشأن إمكانية التعاون، تمهيدًا لاستكمال الإجراءات "
         "والتنسيق بين الطرفين.",
     ]
@@ -74,13 +76,15 @@ EN_BODY = ([
 ], [
     "Scientific review of the proposed content and topics.",
     "Nomination of experts to take part in delivering the scientific sessions.",
-    "Exploring the possibility of issuing joint certificates of attendance to participants.",
+    "Participating in issuing joint certificates of attendance to participants, bearing the logos of all partner organisations.",
     "Displaying WADEM\u2019s institutional identity as a scientific partner, in accordance with the "
     "approved policies of both parties.",
 ], [
     "The College of Medicine, represented by the Emergency Medicine Club, will undertake the "
     "organisational, administrative and media arrangements for the course, in coordination with WADEM. "
-    "The proposed scientific program of the course is enclosed for your reference.",
+    "Please note that the College is also reaching out to other relevant organisations to support the "
+    "course, and certificates of attendance will be issued jointly in the name of all partner "
+    "organisations. The proposed scientific program of the course is enclosed for your reference.",
     "We would appreciate your kind consideration of this request and your response regarding the "
     "possibility of collaboration, so that both parties may proceed with the necessary arrangements.",
 ])
@@ -196,7 +200,7 @@ def footer(doc, text, rtl):
 def setup(doc):
     s = doc.sections[0]
     s.page_height, s.page_width = Cm(29.7), Cm(21.0)
-    s.top_margin, s.bottom_margin = Cm(1.6), Cm(1.6)
+    s.top_margin, s.bottom_margin = Cm(1.3), Cm(1.4)
     s.left_margin = s.right_margin = Cm(2.3)
     s.footer_distance = Cm(0.9)
     st = doc.styles["Normal"]
@@ -217,14 +221,14 @@ def letter_ar(addressee, yours, the, out):
     para(mid, "")
     rule(doc)
 
-    p = para(doc, align="center", after=12, keep=True)
+    p = para(doc, align="center", after=6, keep=True)
     add_run(p, "الموضوع: ", True, 16, True, NAVY)
     add_run(p, "طلب شراكة علمية لإقامة دورة طب الكوارث", True, 16, True)
 
     a, b = table(doc, [13.4, 3.0], rtl=True)
     para(a, addressee, size=16, bold=True, after=0)
     para(b, "المحترم", size=16, bold=True, after=0, align="center")
-    para(doc, "السلام عليكم ورحمة الله وبركاته، وبعد:", size=16, bold=True, before=10, after=8)
+    para(doc, "السلام عليكم ورحمة الله وبركاته، وبعد:", size=16, bold=True, before=6, after=4)
 
     first, items, last = body_ar(yours, the)
     for t in first:
@@ -233,14 +237,14 @@ def letter_ar(addressee, yours, the, out):
     for t in last:
         para(doc, t, align="both", before=6 if t is last[0] else 0, after=6)
     para(doc, "وتفضلوا بقبول فائق الاحترام والتقدير،،،", size=16, bold=True, align="center",
-         before=10, after=18)
+         before=6, after=8)
 
     blank, sig = table(doc, [9.0, 7.4], rtl=True)
     para(blank, "")
     for t, bold, c in [("عميد كلية الطب", True, NAVY), ("", False, None),
                        ("د. ........................................", False, None),
                        ("التوقيع: ..................................", False, GREY)]:
-        para(sig, t, size=14, bold=bold, color=c, align="center", after=4)
+        para(sig, t, size=14, bold=bold, color=c, align="center", after=0)
 
     footer(doc, "جامعة المجمعة \u2013 كلية الطب \u2013 المجمعة، المملكة العربية السعودية", True)
     doc.save(out)
