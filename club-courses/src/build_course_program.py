@@ -132,7 +132,9 @@ DAYS_2 = [
 ]
 PLANS = {
     4: dict(days=DAYS, per_day=90, en="4 days &nbsp;&#8226;&nbsp; 90 minutes per day", ar="4 أيام • 90 دقيقة يوميًا"),
-    2: dict(days=DAYS_2, per_day=180, en="2 days &nbsp;&#8226;&nbsp; 3 hours per day", ar="يومان • 3 ساعات يوميًا"),
+    2: dict(days=DAYS_2, per_day=180, course_en="Disaster Medicine Course", course_ar="دورة طب الكوارث",
+            en="A two-day educational program &nbsp;&#8226;&nbsp; Online &nbsp;&#8226;&nbsp; 3 hours per day",
+            ar="برنامج تعليمي لمدة يومين • عن بُعد • 3 ساعات يوميًا"),
 }
 PLAN = PLANS[4]
 
@@ -285,10 +287,12 @@ def title_block():
 
 
 def main():
-    global PLAN
+    global PLAN, COURSE_EN, COURSE_AR
     args = [a for a in sys.argv[1:] if not a.startswith("--days=")]
     days = [int(a.split("=")[1]) for a in sys.argv[1:] if a.startswith("--days=")]
     PLAN = PLANS[days[0] if days else 4]
+    COURSE_EN = PLAN.get("course_en", COURSE_EN)
+    COURSE_AR = PLAN.get("course_ar", COURSE_AR)
     out = args[0] if args else "Disaster_Mass_Gathering_Medicine_Course_Program.pdf"
     logo = args[1] if len(args) > 1 else None
     doc = BaseDocTemplate(out, pagesize=A4, leftMargin=M, rightMargin=M, topMargin=M + 2.5 * cm, bottomMargin=1.7 * cm,
